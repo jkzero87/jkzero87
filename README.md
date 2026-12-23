@@ -22,7 +22,7 @@ I direct the work, test it in daily use and decide with measurements. AI tools, 
 
 | Project | What it is |
 |---|---|
-| [jira-rag](https://github.com/jkzero87/jira-rag) | On-prem RAG over 61,909 Apache Spark JIRA issues with PostgreSQL + pgvector, a reranker and local generation. On 40 test questions over a 59,227-issue snapshot, recall@10 went from 0.55 to 0.78. Its ticket router, an idea from my L2 support work, routes 28.2% of unseen issues on its own with 92.6% of those correct; the doubtful ones go to a person. |
+| [jira-rag](https://github.com/jkzero87/jira-rag) | On-prem RAG over 61,909 Apache Spark JIRA issues with PostgreSQL + pgvector, a reranker and local generation. On 39 questions, which I also used to tune it, over a 59,227-issue snapshot, recall@10 went from 0.54 to 0.77. Its ticket router, an idea from my L2 support work, routes 28.2% of unseen issues on its own with 92.6% of those correct; the doubtful ones go to a person. |
 | [es-eval](https://github.com/jkzero87/es-eval) · [es-reasoning-finetune](https://github.com/jkzero87/es-reasoning-finetune) | Do Spanish speakers pay more? Pre-registered measurement (the 27B reasons ~50% longer in Spanish) and, in progress, LoRA fine-tuning against the overhead on the same card. |
 | [esp32cam](https://github.com/jkzero87/esp32cam) | A ~$10 camera that recognizes people at the door and talks with them through the local model; nothing goes to the cloud. |
 
