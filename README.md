@@ -2,7 +2,7 @@
 
 **I run AI agents on my own PC, with one 16 GB GPU, and I measure what I build.**
 
-Starting from a single RTX 5060 Ti in a home PC, I put together a local AI agent that I use every day to write and measure software. The model and the agent run on this machine. The inference engine is [Basalt](https://github.com/jesdga95/basalt) and the agent started on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness); my work is what goes around them: a Rust agent engine with its own window, plugins, memory, and a monitor that estimates how long each task will take.
+Starting from a single RTX 5060 Ti in a home PC, I put together a local AI agent that I use every day to write and measure software. The model and the agent run on this machine. The GPU code comes from [Basalt](https://github.com/jesdga95/basalt) and the agent started on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness); my work is what goes around them: a Rust agent engine with its own window and model server, plugins, memory, and a monitor that estimates how long each task will take.
 
 I direct the work, test it in daily use and decide with measurements. AI tools, both my local agent and Claude, help me plan and review, and write most of the code. I'm early in this field, so what didn't work is published too.
 
@@ -12,7 +12,7 @@ I direct the work, test it in daily use and decide with measurements. AI tools, 
 
 | Project | What it is |
 |---|---|
-| [dsh-rs](https://github.com/jkzero87/dsh-rs) | A local coding agent in Rust with its own desktop window. It began as a rewrite of parts of DeepSeek Harness, each piece measured against the original: starting a command went from 127.5 ms to 2.1 ms, and where Rust was not better the original stayed. Early stage, in active development. |
+| [Rustia (dsh-rs)](https://github.com/jkzero87/dsh-rs) | The local coding agent I use every day, in Rust: its own desktop window, agent engine and model server (built on Basalt's GPU code, and as fast as Basalt's own server: 15.5 s against 16.0 s on the same conversation). It manages its own memory in long sessions: file text read again after being forgotten went from 21.2% (70 sessions) to 1.7% (the next 10). It reviews its own changes: 5 real faults in the first 5 reviews, though it still misses some. It began as a rewrite of parts of DeepSeek Harness, each piece measured against the original, and where Rust was not better the original stayed. Early stage, in active development. |
 | [local-llm-lab](https://github.com/jkzero87/local-llm-lab) | The lab: models, engines and agent configuration measured on one 16 GB card, plus the agent's tools (task monitor with ETA, MCP bridge, plugins) and the method behind it. |
 | [dsh-desktop-linux](https://github.com/jkzero87/dsh-desktop-linux) | Linux build of the DeepSeek Harness desktop app, released through CI; telemetry off by default, and admitting a pasted 4K image went from 1,110 ms to 602–693 ms. |
 | [biblioteca](https://github.com/jkzero87/biblioteca) | Memory across sessions for the local agent: SQLite FTS5 cards over its past work, served over MCP. |
